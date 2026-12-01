@@ -341,3 +341,7 @@ h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;font-weight:850}
 .vid-note{margin-top:12px;font-size:.95rem}
 /* Pages données aux stores : pied de page réduit */
 .foot-bare{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;margin:0 0 20px;padding:0}
+/* Lien discret pour s'abonner (sous l'essai gratuit) */
+.abo-link{margin-top:10px;font-weight:700}
+.abo-link a{color:var(--sapin-fonce,#1E5A4D);text-decoration:underline;text-underline-offset:3px}
+.abo-center{text-align:center;margin-top:18px}

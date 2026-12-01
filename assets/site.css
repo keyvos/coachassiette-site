@@ -339,3 +339,5 @@ h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;font-weight:850}
 .vid{max-width:960px;border-radius:22px;overflow:hidden;background:var(--encre);box-shadow:0 24px 40px -26px rgba(36,64,58,.6)}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--encre)}
 .vid-note{margin-top:12px;font-size:.95rem}
+/* Pages données aux stores : pied de page réduit */
+.foot-bare{display:flex;flex-wrap:wrap;gap:10px 24px;list-style:none;margin:0 0 20px;padding:0}

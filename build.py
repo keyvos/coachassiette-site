@@ -166,6 +166,7 @@ def footer(sticky=None):
           <li><a href="{C['APP']}">Ouvrir l’app</a></li>
           <li><a href="./#tarifs">Tarifs</a></li>
           <li><a href="coachs.html">Pour les coachs</a></li>
+          <li><a href="payer-sur-le-site.html">Médailles et abonnement du site</a></li>
           <li><a href="assistance.html">Aide et contact</a></li>
         </ul>
       </div>
@@ -831,7 +832,7 @@ mentions = f'''
 </div>
 '''
 
-# ---------- PAYER SUR LE SITE (n° 179) : à publier quand les médailles seront en ligne ----------
+# ---------- PAYER SUR LE SITE (n° 179) : publiée le 2/12/2026 avec les médailles v2 (n° 190, « Ok Médaille » de Seb à 8 h 04) ----------
 payer = f'''
 <section class="page-head">
   <div class="wrap">
@@ -840,7 +841,21 @@ payer = f'''
   </div>
 </section>
 <div class="wrap doc">
-  <h2>Ce que tu y gagnes</h2>
+  <h2>Tes médailles de régularité</h2>
+  <p>Note au moins 2 repas par jour : chaque jour compte. Au bout de 15, 45 et 60 jours, tu gagnes une médaille, et une récompense.</p>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th scope="col">Médaille</th><th scope="col">Formule à 9,99 €</th><th scope="col">Formule à 14,99 €</th></tr></thead>
+      <tbody>
+        <tr><td>🥉 Bronze (15 jours)</td><td>3 jours de la formule à 14,99 €</td><td>15 jours offerts à un proche</td></tr>
+        <tr><td>🥈 Argent (45 jours)</td><td>1 semaine de la formule à 14,99 €</td><td><b>1 € offert</b> sur ton prochain paiement</td></tr>
+        <tr><td>🥇 Or (60 jours)</td><td>3 semaines de la formule à 14,99 € <b>+ ton 1er mois à 14,99 € au prix de 9,99 €</b></td><td><b>2 € offerts</b> sur ton prochain paiement</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small">Un jour compte quand tu notes au moins 2 repas. 2 oublis par semaine sont permis. Les récompenses arrivent après un premier mois payé (abonnement au mois). À 9,99 €, l’Or suivant donne 10 jours de la formule à 14,99 €, et le bon « 1er mois à 14,99 € au prix de 9,99 € » sert une seule fois, dans les 30 jours. Après l’Or, le compteur repart à zéro et tu gardes ta médaille. À la fin des jours offerts, ton programme de Mon sport est mis en pause, jamais effacé.</p>
+
+  <h2>Sur le site ou par Apple et Google</h2>
   <div class="tbl-wrap">
     <table class="tbl">
       <thead><tr><th scope="col">Médaille</th><th scope="col">Abonné à 14,99 € sur le site</th><th scope="col">Abonné à 14,99 € par Apple ou Google</th></tr></thead>
@@ -851,7 +866,7 @@ payer = f'''
       </tbody>
     </table>
   </div>
-  <p class="muted small">À 9,99 €, tes médailles t’ouvrent des jours de la formule à 14,99 € (Bronze 6 jours, Argent 15 jours, Or 1 mois), sur le site comme dans les apps. Un jour compte quand tu notes au moins 2 repas. Les médailles arrivent après un premier mois payé. Elles suivent ton compte, quel que soit ton moyen de paiement.</p>
+  <p class="muted small">À 9,99 €, les jours de la formule à 14,99 € sont les mêmes sur le site et dans les apps. Le bon « 1er mois à 14,99 € au prix de 9,99 € » s’utilise sur le site. Tes médailles suivent ton compte, quel que soit ton moyen de paiement.</p>
 
   <h2>Les 4 étapes</h2>
   <ol class="ol-steps">
@@ -912,11 +927,11 @@ def build():
     page('mentions-legales.html', 'Mentions légales, Coach Assiette',
          'Éditeur, hébergement et propriété intellectuelle du site Coach Assiette.', mentions, bare=True)
     page('404.html', 'Page introuvable, Coach Assiette', 'Cette page n’existe pas.', nf, noindex=True)
-    # Page n° 179 : prête, mais rangée à part tant que les médailles ne sont pas en ligne
-    page('payer-sur-le-site.html', 'Passer à l’abonnement du site, Coach Assiette',
-         'Passer d’un abonnement Apple ou Google à l’abonnement du site Coach Assiette, pas à pas.', payer, folder=LATER)
+    # Page n° 179 : publiée le 2/12/2026 avec les médailles v2 (n° 190), reliée depuis le pied de page
+    page('payer-sur-le-site.html', 'Tes médailles et l’abonnement du site, Coach Assiette',
+         'Les médailles de régularité de Coach Assiette (Bronze, Argent, Or) et comment passer d’un abonnement Apple ou Google à l’abonnement du site, pas à pas.', payer)
 
-    urls = ['', 'coachs.html', 'assistance.html', 'suppression-compte.html', 'confidentialite.html', 'conditions.html', 'mentions-legales.html']
+    urls = ['', 'coachs.html', 'payer-sur-le-site.html', 'assistance.html', 'suppression-compte.html', 'confidentialite.html', 'conditions.html', 'mentions-legales.html']
     with open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:

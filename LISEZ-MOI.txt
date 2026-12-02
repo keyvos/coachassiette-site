@@ -3,8 +3,8 @@ Site coachassiette.fr — Coach Assiette
 
 site/                  Le site prêt à mettre en ligne (GitHub Pages) : à copier tel quel.
                        Contient CNAME (coachassiette.fr), robots.txt, sitemap.xml, 404.html.
-a-publier-plus-tard/   payer-sur-le-site.html (tâche n° 179) : à mettre dans site/ le jour
-                       où les médailles sont en ligne, et à relier depuis le pied de page.
+payer-sur-le-site.html (tâche n° 179) : publiée le 2/12/2026 avec les médailles v2 (n° 190),
+                       reliée depuis le pied de page (« Médailles et abonnement du site »).
 build.py               Fabrique site/ à partir de src/ (python3 build.py).
                        Tout ce qui change est dans CONFIG en haut : adresse de l'app, téléphone.
 src/assets/            Styles, script, police Nunito, images.

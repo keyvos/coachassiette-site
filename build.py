@@ -113,7 +113,7 @@ def footer_bare():
       <li><a href="mentions-legales.html">Mentions légales</a></li>
     </ul>
     <div class="legal">
-      <p>Coach Assiette™ est une marque déposée à l’INPI (France). © 2026 {C['OWNER']}. Tous droits réservés.</p>
+      <p>Coach Assiette™ est une marque déposée à l’INPI (France). © 2026 Coach Assiette. Tous droits réservés.</p>
       <p>Contact : <a href="mailto:{C['EMAIL']}">{C['EMAIL']}</a></p>
     </div>
   </div>
@@ -181,7 +181,7 @@ def footer(sticky=None):
       </div>
     </div>
     <div class="legal">
-      <p>Coach Assiette™ est une marque déposée à l’INPI (France). © 2026 {C['OWNER']}. Tous droits réservés.</p>
+      <p>Coach Assiette™ est une marque déposée à l’INPI (France). © 2026 Coach Assiette. Tous droits réservés.</p>
       <p>Contact : <a href="mailto:{C['EMAIL']}">{C['EMAIL']}</a></p>
     </div>
   </div>
@@ -323,7 +323,7 @@ home = f'''
   </div>
 </section>
 
-{video_block('coach-assiette-sportifs', 't-video', 'Coach Assiette en moins d’une minute', 'Le tour de l’app, de la photo du repas à ta semaine, avec l’offre d’essai.', 'band band-blanc')}
+{video_block('coach-assiette-sportifs', 't-video', 'Coach Assiette en vidéo', 'Le tour de l’app en une minute : tes repas, ton sport, un vrai coach en option, et l’offre d’essai.', 'band band-blanc')}
 
 <section class="band" aria-labelledby="t-captures">
   <div class="wrap">

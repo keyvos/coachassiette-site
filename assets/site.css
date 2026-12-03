@@ -345,3 +345,6 @@ h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;font-weight:850}
 .abo-link{margin-top:10px;font-weight:700}
 .abo-link a{color:var(--sapin-fonce,#1E5A4D);text-decoration:underline;text-underline-offset:3px}
 .abo-center{text-align:center;margin-top:18px}
+
+/* n° 195 : bandeau de la phase de test */
+.phase-test{display:inline-block;margin:0 0 16px;padding:9px 15px;border-radius:14px;background:#FDF1DC;border:1px solid #F0D4A0;color:#5A3D08;font-weight:700;font-size:.98rem;line-height:1.45}

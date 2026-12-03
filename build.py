@@ -19,6 +19,9 @@ CONFIG = {
     'OWNER': 'Sébastien Bassous',
     'SIREN': '794 779 595',
     'ADDRESS': '97 rue Oberkampf, 75011 Paris, France',
+    # Phase de test (n° 195, 3/12/2026) : l'app est gratuite, le site le dit.
+    # Mettre False au lancement pour revenir aux textes « 48 h d'essai », puis python3 build.py.
+    'PHASE_TEST': True,
 }
 C = CONFIG
 
@@ -206,6 +209,35 @@ def page(path, title, desc, body, active='', sticky=None, noindex=False, folder=
 # ---------- contenus partagés ----------
 APP = C['APP']
 
+# ---------- textes qui changent avec la phase de test (n° 195) ----------
+PT = C.get('PHASE_TEST', False)
+FAQ_APRES_48H = ('<details><summary>Et après les 48 h d’essai ?</summary><div class="ans"><p>Tu choisis ta formule pour garder '
+                 'l’analyse des photos et les conseils de ton coach. Si tu ne choisis rien, tes repas et tes données restent là, '
+                 'et tu peux revenir quand tu veux.</p></div></details>')
+FAQ_GRATUIT = ('<details><summary>C’est vraiment gratuit ?</summary><div class="ans"><p>Oui : pendant la phase de test, tout est '
+               'ouvert et gratuit, sans carte bancaire. Au lancement, tu seras prévenu avant de devoir choisir une formule. '
+               'Tes repas et tes données restent là.</p></div></details>')
+TXT = {
+    'cta': 'Essayer gratuitement' if PT else 'Essayer gratuitement pendant 48 h',
+    'reassure': ('Sans carte bancaire. Pendant la phase de test, tout est ouvert et gratuit.' if PT
+                 else 'Sans carte bancaire. Tout est ouvert pendant l’essai.'),
+    'banner': ('<p class="phase-test">🎁 Phase de test : l’app est gratuite, sans carte bancaire. Les prix de cette page '
+               's’appliqueront au lancement, et tu seras prévenu avant.</p>' if PT else ''),
+    'tarifs_h': 'Après la phase de test' if PT else 'Essaie 48 h, puis choisis',
+    'tarifs_lead': ('Pendant la phase de test, tout est ouvert et gratuit, sans carte bancaire. Au lancement : 48 h d’essai '
+                    'gratuit, puis une formule simple, sans engagement au mois.' if PT
+                    else 'Pendant l’essai, tout est ouvert, sans carte bancaire. Ensuite, une formule simple, sans engagement au mois.'),
+    'plan_btn': 'Essayer gratuitement' if PT else 'Commencer l’essai gratuit',
+    'abo': 'Tu veux t’abonner dès maintenant ?' if PT else 'Ton essai est terminé ?',
+    'faq': FAQ_GRATUIT if PT else FAQ_APRES_48H,
+    'prix_aide': ('Pendant la phase de test, l’app est gratuite, sans carte bancaire. Au lancement : 48 h d’essai gratuit, '
+                  'puis 9,99 € par mois (Nutrition), 14,99 € par mois (Nutrition + Sport) ou 99,99 € par an, tout compris ; '
+                  'tu seras prévenu avant.' if PT
+                  else '48 h d’essai gratuit sans carte bancaire, puis 9,99 € par mois (Nutrition), 14,99 € par mois '
+                       '(Nutrition + Sport) ou 99,99 € par an, tout compris.'),
+    'meta': 'Gratuit pendant la phase de test, sans carte bancaire.' if PT else '48 h d’essai gratuit, sans carte bancaire.',
+}
+
 
 def video_block(slug, title_id, title, lead, band='band'):
     """Section vidéo : n'apparaît que si src/assets/video/<slug>.mp4 existe (préparé par outils/prep_video.sh)."""
@@ -252,13 +284,14 @@ home = f'''
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
+      {TXT['banner']}
       <h1>Photographie ton assiette. Comprends ce que tu manges.</h1>
       <p class="lead">Une photo suffit : Coach Assiette reconnaît les aliments, estime les portions, les calories, les protéines et les sucres, puis ton coach t’explique quoi faire ensuite. Seul ou avec ton coach.</p>
       <div class="actions" data-cta-watch>
-        <a class="btn btn-miel" href="{APP}">Essayer gratuitement pendant 48 h</a>
+        <a class="btn btn-miel" href="{APP}">{TXT['cta']}</a>
         <a class="btn btn-ligne" href="coachs.html">Je suis coach</a>
       </div>
-      <p class="reassure">Sans carte bancaire. Tout est ouvert pendant l’essai.</p>
+      <p class="reassure">{TXT['reassure']}</p>
       <p class="abo-link">Déjà inscrit ? <a href="{APP}?pay=1">Activer mon abonnement</a></p>
       <p class="author"><span class="ring">{RING}</span><span>Créée par <b>Seb, coach sportif diplômé</b> à Paris, pour ses clients, ses amis et lui-même.</span></p>
     </div>
@@ -413,8 +446,8 @@ home = f'''
 <section class="band band-blanc" id="tarifs" aria-labelledby="t-tarifs">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="t-tarifs">Essaie 48 h, puis choisis</h2>
-      <p class="lead muted">Pendant l’essai, tout est ouvert, sans carte bancaire. Ensuite, une formule simple, sans engagement au mois.</p>
+      <h2 id="t-tarifs">{TXT['tarifs_h']}</h2>
+      <p class="lead muted">{TXT['tarifs_lead']}</p>
     </div>
     <div class="plans" data-cta-watch>
       <article class="plan">
@@ -428,7 +461,7 @@ home = f'''
           <li>Eau, sommeil, pas, faim et poids</li>
           <li>Le lien avec ton coach</li>
         </ul>
-        <a class="btn btn-ligne" href="{APP}">Commencer l’essai gratuit</a>
+        <a class="btn btn-ligne" href="{APP}">{TXT['plan_btn']}</a>
       </article>
       <article class="plan plan-sport">
         <span class="flag flag-sapin">Le plus complet au mois</span>
@@ -441,7 +474,7 @@ home = f'''
           <li>Mon carnet : charges, records, séances gardées</li>
           <li>Chrono intégré et Espace sportif pour tes séances d’endurance</li>
         </ul>
-        <a class="btn btn-miel" href="{APP}">Commencer l’essai gratuit</a>
+        <a class="btn btn-miel" href="{APP}">{TXT['plan_btn']}</a>
       </article>
       <article class="plan plan-annee">
         <span class="flag flag-miel">Plus de 5 mois offerts</span>
@@ -449,11 +482,11 @@ home = f'''
         <p class="price">99,99 € <small>par an</small></p>
         <p class="per">Soit 8,33 € par mois pour Nutrition + Sport</p>
         <p class="rules">Ce prix est déjà réduit : pas de parrainage ni d’autre réduction pendant l’année. Renouvellement automatique, avec un e-mail de rappel 1 à 3 mois avant. Remboursement possible seulement dans les 48 heures qui suivent le paiement.</p>
-        <a class="btn btn-blanc" href="{APP}">Commencer l’essai gratuit</a>
+        <a class="btn btn-blanc" href="{APP}">{TXT['plan_btn']}</a>
       </article>
     </div>
     <p class="plans-note">Paiement sécurisé par Stripe, par carte ou prélèvement SEPA. Tu résilies quand tu veux dans les Réglages : ton abonnement reste actif jusqu’à la fin de la période payée. Prix TTC, TVA non applicable (article 293 B du CGI).</p>
-    <p class="abo-link abo-center">Ton essai est terminé ? <a href="{APP}?pay=1">Activer mon abonnement</a></p>
+    <p class="abo-link abo-center">{TXT['abo']} <a href="{APP}?pay=1">Activer mon abonnement</a></p>
   </div>
 </section>
 
@@ -478,7 +511,7 @@ home = f'''
       <details><summary>Les calories sont-elles exactes ?</summary><div class="ans"><p>Ce sont des estimations, calculées avec la table officielle Ciqual de l’ANSES. Tu peux préciser un aliment, une quantité ou ajouter une photo du contenant pour affiner. L’app ne remplace ni un médecin, ni un diététicien, ni un allergologue.</p></div></details>
       <details><summary>Faut-il avoir un coach ?</summary><div class="ans"><p>Non. L’app est pensée pour avancer seul, à ton rythme. Si tu as un coach, tu relies ton compte avec son code, et tu choisis ce qu’il voit.</p></div></details>
       <details><summary>Que deviennent les photos de mes repas ?</summary><div class="ans"><p>Elles sont envoyées à un service d’intelligence artificielle uniquement pour être analysées, puis l’app ne les conserve pas. Tes données sont hébergées en Europe et ne sont jamais revendues. Tout est détaillé dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></div></details>
-      <details><summary>Et après les 48 h d’essai ?</summary><div class="ans"><p>Tu choisis ta formule pour garder l’analyse des photos et les conseils de ton coach. Si tu ne choisis rien, tes repas et tes données restent là, et tu peux revenir quand tu veux.</p></div></details>
+      {TXT['faq']}
       <details><summary>Comment résilier ?</summary><div class="ans"><p>Dans l’app, en un appui : Réglages, puis « Gérer mon abonnement ». Ton abonnement reste actif jusqu’à la fin de la période déjà payée.</p></div></details>
       <details><summary>Ça marche sur iPhone et sur Android ?</summary><div class="ans"><p>Oui. Aujourd’hui, l’app s’ouvre dans ton navigateur et s’installe sur ton écran d’accueil, comme une vraie application. Les versions App Store et Google Play arrivent bientôt.</p></div></details>
       <details><summary>Mon coach voit-il tout ?</summary><div class="ans"><p>Non. Il ne voit que ce que tu acceptes de partager, et tu peux retirer ton accord à tout moment. Tes informations les plus privées ne lui sont jamais montrées.</p></div></details>
@@ -493,7 +526,7 @@ home = f'''
     <h2 id="t-final">Commence avec ton prochain repas.</h2>
     <p class="lead muted">Crée ton compte en 2 minutes, prends ton assiette en photo, et regarde ce que ton coach en dit.</p>
     <div class="actions" data-cta-watch>
-      <a class="btn btn-miel" href="{APP}">Essayer gratuitement pendant 48 h</a>
+      <a class="btn btn-miel" href="{APP}">{TXT['cta']}</a>
     </div>
     <p class="reassure">Sans carte bancaire. Réservé aux 18 ans et plus.</p>
   </div>
@@ -709,7 +742,7 @@ assistance = f'''
 
   <h2>Ton abonnement</h2>
   <div class="faq">
-    <details><summary>Combien ça coûte ?</summary><div class="ans"><p>48 h d’essai gratuit sans carte bancaire, puis 9,99 € par mois (Nutrition), 14,99 € par mois (Nutrition + Sport) ou 99,99 € par an, tout compris. Le détail est sur la <a href="./#tarifs">page des tarifs</a>.</p></div></details>
+    <details><summary>Combien ça coûte ?</summary><div class="ans"><p>{TXT['prix_aide']} Le détail est sur la <a href="./#tarifs">page des tarifs</a>.</p></div></details>
     <details><summary>Comment résilier ?</summary><div class="ans"><p>Réglages, puis « Gérer mon abonnement (paiement, résiliation) ». Ton abonnement reste actif jusqu’à la fin de la période déjà payée.</p></div></details>
     <details><summary>Mon paiement a été refusé</summary><div class="ans"><p>L’analyse des photos et les conseils sont mis en pause, mais tes données restent accessibles. Mets à jour ta carte dans « Gérer mon abonnement ».</p></div></details>
     <details><summary>Puis-je être remboursé ?</summary><div class="ans"><p>Au mois : l’abonnement s’arrête à la fin du mois payé, sans remboursement du mois en cours. À l’année : remboursement possible seulement dans les 48 heures qui suivent le paiement.</p></div></details>
@@ -911,8 +944,8 @@ def build():
         f.write(LOGO.replace(' aria-hidden="true" focusable="false"', ' xmlns="http://www.w3.org/2000/svg"'))
 
     page('index.html', 'Coach Assiette : photographie ton assiette, comprends ce que tu manges',
-         'Une photo de ton repas, et Coach Assiette estime calories, protéines et sucres, puis ton coach t’explique quoi faire. 48 h d’essai gratuit, sans carte bancaire.',
-         home, 'home', sticky='Essayer gratuitement pendant 48 h')
+         'Une photo de ton repas, et Coach Assiette estime calories, protéines et sucres, puis ton coach t’explique quoi faire. ' + TXT['meta'],
+         home, 'home', sticky=TXT['cta'])
     page('coachs.html', 'Coach Assiette pour les coachs : plus tu fidélises, moins tu paies',
          'L’app nutrition pensée par un coach pour les coachs : suivi des repas de tes clients, séances dessinées, IA. −5 € par client abonné, gratuit dès 10 clients. 7 jours d’essai.',
          coachs, 'coachs', sticky='Essayer 7 jours gratuitement')

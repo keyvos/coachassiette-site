@@ -22,6 +22,7 @@ CONFIG = {
     # Phase de test (n° 195, 3/12/2026) : l'app est gratuite, le site le dit.
     # Mettre False au lancement pour revenir aux textes « 48 h d'essai », puis python3 build.py.
     'PHASE_TEST': True,
+    'FIN_ESSAI': '1er février 2027',   # 5/12/2026 : essai gratuit pour tous jusqu'à cette date (demande de Seb)
 }
 C = CONFIG
 
@@ -214,28 +215,29 @@ PT = C.get('PHASE_TEST', False)
 FAQ_APRES_48H = ('<details><summary>Et après les 48 h d’essai ?</summary><div class="ans"><p>Tu choisis ta formule pour garder '
                  'l’analyse des photos et les conseils de ton coach. Si tu ne choisis rien, tes repas et tes données restent là, '
                  'et tu peux revenir quand tu veux.</p></div></details>')
-FAQ_GRATUIT = ('<details><summary>C’est vraiment gratuit ?</summary><div class="ans"><p>Oui : pendant la phase de test, tout est '
-               'ouvert et gratuit, sans carte bancaire. Au lancement, tu seras prévenu avant de devoir choisir une formule. '
+FAQ_GRATUIT = ('<details><summary>C’est vraiment gratuit ?</summary><div class="ans"><p>Oui : jusqu’au ' + C['FIN_ESSAI'] + ', tout est '
+               'ouvert et gratuit, sans carte bancaire. Ensuite, 48 h d’essai, puis la formule de ton choix ; tu seras prévenu avant. '
                'Tes repas et tes données restent là.</p></div></details>')
 TXT = {
-    'cta': 'Essayer gratuitement' if PT else 'Essayer gratuitement pendant 48 h',
-    'reassure': ('Sans carte bancaire. Pendant la phase de test, tout est ouvert et gratuit.' if PT
+    'cta': 'Télécharger gratuitement l’application Coach Assiette' if PT else 'Essayer gratuitement pendant 48 h',
+    'sticky': 'Télécharger gratuitement' if PT else 'Essayer gratuitement pendant 48 h',
+    'essai': (f'<p class="essai-date">🎁 Essai gratuit de l’application jusqu’au {C["FIN_ESSAI"]}</p>' if PT else ''),
+    'reassure': (f'Sans carte bancaire, tout est ouvert. À partir du {C["FIN_ESSAI"].replace(" 2027", "")} : <a href="#tarifs">les tarifs, juste en dessous</a>.' if PT
                  else 'Sans carte bancaire. Tout est ouvert pendant l’essai.'),
-    'banner': ('<p class="phase-test">🎁 Phase de test : l’app est gratuite, sans carte bancaire. Les prix de cette page '
-               's’appliqueront au lancement, et tu seras prévenu avant.</p>' if PT else ''),
-    'tarifs_h': 'Après la phase de test' if PT else 'Essaie 48 h, puis choisis',
-    'tarifs_lead': ('Pendant la phase de test, tout est ouvert et gratuit, sans carte bancaire. Au lancement : 48 h d’essai '
-                    'gratuit, puis une formule simple, sans engagement au mois.' if PT
+    'banner': '',   # 5/12 : remplacé par la ligne « Essai gratuit jusqu’au … » sous le bouton
+    'tarifs_h': f'À partir du {C["FIN_ESSAI"]}' if PT else 'Essaie 48 h, puis choisis',
+    'tarifs_lead': (f'Jusqu’au {C["FIN_ESSAI"].replace(" 2027", "")}, tout est ouvert et gratuit, sans carte bancaire. Ensuite : 48 h d’essai '
+                    'gratuit, puis la formule de ton choix, sans engagement au mois. Tu seras prévenu avant.' if PT
                     else 'Pendant l’essai, tout est ouvert, sans carte bancaire. Ensuite, une formule simple, sans engagement au mois.'),
-    'plan_btn': 'Essayer gratuitement' if PT else 'Commencer l’essai gratuit',
+    'plan_btn': 'Télécharger gratuitement' if PT else 'Commencer l’essai gratuit',
     'abo': 'Tu veux t’abonner dès maintenant ?' if PT else 'Ton essai est terminé ?',
     'faq': FAQ_GRATUIT if PT else FAQ_APRES_48H,
-    'prix_aide': ('Pendant la phase de test, l’app est gratuite, sans carte bancaire. Au lancement : 48 h d’essai gratuit, '
+    'prix_aide': ('Jusqu’au ' + C['FIN_ESSAI'] + ', l’app est gratuite, sans carte bancaire. Ensuite : 48 h d’essai gratuit, '
                   'puis 9,99 € par mois (Nutrition), 14,99 € par mois (Nutrition + Sport) ou 99,99 € par an, tout compris ; '
                   'tu seras prévenu avant.' if PT
                   else '48 h d’essai gratuit sans carte bancaire, puis 9,99 € par mois (Nutrition), 14,99 € par mois '
                        '(Nutrition + Sport) ou 99,99 € par an, tout compris.'),
-    'meta': 'Gratuit pendant la phase de test, sans carte bancaire.' if PT else '48 h d’essai gratuit, sans carte bancaire.',
+    'meta': f'Gratuit jusqu’au {C["FIN_ESSAI"]}, sans carte bancaire.' if PT else '48 h d’essai gratuit, sans carte bancaire.',
 }
 
 
@@ -291,6 +293,7 @@ home = f'''
         <a class="btn btn-miel" href="{APP}">{TXT['cta']}</a>
         <a class="btn btn-ligne" href="coachs.html">Je suis coach</a>
       </div>
+      {TXT['essai']}
       <p class="reassure">{TXT['reassure']}</p>
       <p class="abo-link">Déjà inscrit ? <a href="{APP}?pay=1">Activer mon abonnement</a></p>
       <p class="author"><span class="ring">{RING}</span><span>Créée par <b>Seb, coach sportif diplômé</b> à Paris, pour ses clients, ses amis et lui-même.</span></p>
@@ -324,6 +327,73 @@ home = f'''
       </ul>
       <figcaption id="fig-cap" class="fig-note">Exemple d’analyse tiré de l’aperçu de l’app, calculé avec la table Ciqual de l’ANSES. Photo : Pexels.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="band band-tarifs" id="tarifs" aria-labelledby="t-tarifs">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="t-tarifs">{TXT['tarifs_h']}</h2>
+      <p class="lead muted">{TXT['tarifs_lead']}</p>
+    </div>
+    <div class="plans" data-cta-watch>
+      <article class="plan">
+        <h3>Nutrition</h3>
+        <p class="price">9,99 € <small>par mois</small></p>
+        <p class="per">Sans engagement</p>
+        <ul>
+          <li>Tes repas analysés en photo, à l’écrit ou à la voix</li>
+          <li>Ton coach Bienveillant ou Strict</li>
+          <li>Idées de repas, semaine de repas et liste de courses</li>
+          <li>Eau, sommeil, pas, faim et poids</li>
+          <li>Le lien avec ton coach</li>
+        </ul>
+        <a class="btn btn-ligne" href="{APP}">{TXT['plan_btn']}</a>
+      </article>
+      <article class="plan plan-sport">
+        <span class="flag flag-sapin">Le plus complet au mois</span>
+        <h3>Nutrition + Sport</h3>
+        <p class="price">14,99 € <small>par mois</small></p>
+        <p class="per">Sans engagement</p>
+        <ul>
+          <li>Tout ce qu’il y a dans Nutrition</li>
+          <li>Mon sport : Préparer ma séance, course et natation</li>
+          <li>Mon carnet : charges, records, séances gardées</li>
+          <li>Chrono intégré et Espace sportif pour tes séances d’endurance</li>
+        </ul>
+        <a class="btn btn-miel" href="{APP}">{TXT['plan_btn']}</a>
+      </article>
+      <article class="plan plan-annee">
+        <span class="flag flag-miel">Plus de 5 mois offerts</span>
+        <h3>À l’année, tout compris</h3>
+        <p class="price">99,99 € <small>par an</small></p>
+        <p class="per">Soit 8,33 € par mois pour Nutrition + Sport</p>
+        <p class="rules">Ce prix est déjà réduit : pas de parrainage ni d’autre réduction pendant l’année. Renouvellement automatique, avec un e-mail de rappel 1 à 3 mois avant. Remboursement possible seulement dans les 48 heures qui suivent le paiement.</p>
+        <a class="btn btn-blanc" href="{APP}">{TXT['plan_btn']}</a>
+      </article>
+    </div>
+    <p class="plans-note">Paiement sécurisé par Stripe, par carte ou prélèvement SEPA. Tu résilies quand tu veux dans les Réglages : ton abonnement reste actif jusqu’à la fin de la période payée. Prix TTC, TVA non applicable (article 293 B du CGI).</p>
+    <div class="avantages">
+      <article class="avt avt-parrain">
+        <h3><span aria-hidden="true">🎁</span> Parrainage</h3>
+        <p>Pour chaque ami qui s’abonne avec ton code : <b>2 € de moins</b> sur ton prochain paiement, une réduction par mois au plus. Ton ami a <b>son 1er mois à prix réduit</b>.</p>
+        <p class="avt-note">Avec les formules au mois. Ton abonnement ne devient jamais gratuit.</p>
+      </article>
+      <article class="avt avt-medaille">
+        <h3><span aria-hidden="true">🏅</span> Médailles de régularité</h3>
+        <p>Note au moins 2 repas par jour. À 15, 45 et 60 jours : Bronze, Argent, Or.</p>
+        <ul>
+          <li><b>À 9,99 €</b> : 3 jours, 1 semaine puis 3 semaines de la formule à 14,99 € offerts.</li>
+          <li><b>À 14,99 €</b> : 15 jours offerts à un proche, puis 1 € et 2 € de moins.</li>
+        </ul>
+        <p class="avt-note"><a href="payer-sur-le-site.html">Le détail des médailles</a></p>
+      </article>
+      <article class="avt avt-coach">
+        <h3><span aria-hidden="true">🤝</span> Suivi par un coach ?</h3>
+        <p>Ton prix ne change pas. Ton coach peut t’offrir des mois quand tu es fidèle. Être suivi par un vrai coach, ou faire des séances en visio avec lui, reste une option en plus, seulement si tu le veux.</p>
+      </article>
+    </div>
+    <p class="abo-link abo-center">{TXT['abo']} <a href="{APP}?pay=1">Activer mon abonnement</a></p>
   </div>
 </section>
 
@@ -443,52 +513,6 @@ home = f'''
   </div>
 </section>
 
-<section class="band band-blanc" id="tarifs" aria-labelledby="t-tarifs">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="t-tarifs">{TXT['tarifs_h']}</h2>
-      <p class="lead muted">{TXT['tarifs_lead']}</p>
-    </div>
-    <div class="plans" data-cta-watch>
-      <article class="plan">
-        <h3>Nutrition</h3>
-        <p class="price">9,99 € <small>par mois</small></p>
-        <p class="per">Sans engagement</p>
-        <ul>
-          <li>Tes repas analysés en photo, à l’écrit ou à la voix</li>
-          <li>Ton coach Bienveillant ou Strict</li>
-          <li>Idées de repas, semaine de repas et liste de courses</li>
-          <li>Eau, sommeil, pas, faim et poids</li>
-          <li>Le lien avec ton coach</li>
-        </ul>
-        <a class="btn btn-ligne" href="{APP}">{TXT['plan_btn']}</a>
-      </article>
-      <article class="plan plan-sport">
-        <span class="flag flag-sapin">Le plus complet au mois</span>
-        <h3>Nutrition + Sport</h3>
-        <p class="price">14,99 € <small>par mois</small></p>
-        <p class="per">Sans engagement</p>
-        <ul>
-          <li>Tout ce qu’il y a dans Nutrition</li>
-          <li>Mon sport : Préparer ma séance, course et natation</li>
-          <li>Mon carnet : charges, records, séances gardées</li>
-          <li>Chrono intégré et Espace sportif pour tes séances d’endurance</li>
-        </ul>
-        <a class="btn btn-miel" href="{APP}">{TXT['plan_btn']}</a>
-      </article>
-      <article class="plan plan-annee">
-        <span class="flag flag-miel">Plus de 5 mois offerts</span>
-        <h3>À l’année, tout compris</h3>
-        <p class="price">99,99 € <small>par an</small></p>
-        <p class="per">Soit 8,33 € par mois pour Nutrition + Sport</p>
-        <p class="rules">Ce prix est déjà réduit : pas de parrainage ni d’autre réduction pendant l’année. Renouvellement automatique, avec un e-mail de rappel 1 à 3 mois avant. Remboursement possible seulement dans les 48 heures qui suivent le paiement.</p>
-        <a class="btn btn-blanc" href="{APP}">{TXT['plan_btn']}</a>
-      </article>
-    </div>
-    <p class="plans-note">Paiement sécurisé par Stripe, par carte ou prélèvement SEPA. Tu résilies quand tu veux dans les Réglages : ton abonnement reste actif jusqu’à la fin de la période payée. Prix TTC, TVA non applicable (article 293 B du CGI).</p>
-    <p class="abo-link abo-center">{TXT['abo']} <a href="{APP}?pay=1">Activer mon abonnement</a></p>
-  </div>
-</section>
 
 <section class="band band-sapin" aria-labelledby="t-coachs">
   <div class="wrap coach-grid">
@@ -945,7 +969,7 @@ def build():
 
     page('index.html', 'Coach Assiette : photographie ton assiette, comprends ce que tu manges',
          'Une photo de ton repas, et Coach Assiette estime calories, protéines et sucres, puis ton coach t’explique quoi faire. ' + TXT['meta'],
-         home, 'home', sticky=TXT['cta'])
+         home, 'home', sticky=TXT['sticky'])
     page('coachs.html', 'Coach Assiette pour les coachs : plus tu fidélises, moins tu paies',
          'L’app nutrition pensée par un coach pour les coachs : suivi des repas de tes clients, séances dessinées, IA. −5 € par client abonné, gratuit dès 10 clients. 7 jours d’essai.',
          coachs, 'coachs', sticky='Essayer 7 jours gratuitement')

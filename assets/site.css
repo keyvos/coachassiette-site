@@ -348,3 +348,14 @@ h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;font-weight:850}
 
 /* n° 195 : bandeau de la phase de test */
 .phase-test{display:inline-block;margin:0 0 16px;padding:9px 15px;border-radius:14px;background:#FDF1DC;border:1px solid #F0D4A0;color:#5A3D08;font-weight:700;font-size:.98rem;line-height:1.45}
+
+/* 5/12/2026 : essai gratuit jusqu'au 1er février, tarifs juste sous le haut de page, avantages */
+.essai-date{display:inline-block;margin:16px 0 0;padding:9px 15px;border-radius:14px;background:var(--miel-clair);border:1px solid #F0D4A0;color:#5A3D08;font-weight:800;font-size:1.05rem;line-height:1.4}
+.band-tarifs{background:var(--menthe);border-top:1px solid var(--trait)}
+.avantages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.avt{border-radius:22px;padding:20px 22px;border:2px solid var(--trait);background:#fff}
+.avt h3{margin:0 0 8px;font-size:1.15rem}.avt p{margin:0 0 8px}.avt ul{margin:0 0 8px;padding-left:1.2em}.avt li{margin:4px 0}
+.avt-parrain{background:var(--peche);border-color:#F6C8AC;color:var(--peche-ink)}
+.avt-medaille{background:var(--miel-clair);border-color:#F0D4A0;color:#5A3D08}
+.avt-coach{background:var(--ciel);border-color:#BCD6F0;color:var(--ciel-ink)}
+.avt-note{font-size:.95rem;opacity:.95}.avt a{color:inherit;font-weight:800}

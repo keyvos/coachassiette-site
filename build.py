@@ -133,6 +133,7 @@ def header(active=''):
     home = '' if active == 'home' else './'
     return f'''</head>
 <body>
+<a class="acces-mv" href="{C['APP']}?acces=choix"><span aria-hidden="true">👁️</span> Accès malvoyant et non voyant</a>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
   <div class="wrap top-in">

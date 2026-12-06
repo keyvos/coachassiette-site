@@ -213,6 +213,11 @@ APP = C['APP']
 
 # ---------- textes qui changent avec la phase de test (n° 195) ----------
 PT = C.get('PHASE_TEST', False)
+# 6/12/2026 (Seb) : l'essai gratuit va aussi jusqu'au 1er février 2027 pour les coachs ; ensuite, 7 jours pour chaque nouveau coach.
+C_BTN = 'Essayer gratuitement' if PT else 'Essayer 7 jours gratuitement'
+C_ESSAI = (f'Essai gratuit jusqu’au {C["FIN_ESSAI"]}, sans carte bancaire (ensuite, 7 jours pour chaque nouveau coach).' if PT else '7 jours d’essai gratuit, sans carte bancaire.')
+C_STEP = (f'ton essai gratuit commence : tout est ouvert jusqu’au {C["FIN_ESSAI"]}, sans carte bancaire' if PT else 'ton essai gratuit de 7 jours commence : tout est ouvert, sans carte bancaire')
+C_META = (f'Essai gratuit jusqu’au {C["FIN_ESSAI"]}.' if PT else '7 jours d’essai.')
 FAQ_APRES_48H = ('<details><summary>Et après les 48 h d’essai ?</summary><div class="ans"><p>Tu choisis ta formule pour garder '
                  'l’analyse des photos et les conseils de ton coach. Si tu ne choisis rien, tes repas et tes données restent là, '
                  'et tu peux revenir quand tu veux.</p></div></details>')
@@ -349,6 +354,7 @@ home = f'''
           <li>Eau, sommeil, pas, faim et poids</li>
           <li>Le lien avec ton coach</li>
         </ul>
+        <p class="per">Au même prix : <b>Cuisine + Musculation</b>, le mode simplifié (tes séances, ton carnet de charges et la cuisine)</p>
         <a class="btn btn-ligne" href="{APP}">{TXT['plan_btn']}</a>
       </article>
       <article class="plan plan-sport">
@@ -523,7 +529,7 @@ home = f'''
       <div class="actions" data-cta-watch>
         <a class="btn btn-blanc" href="coachs.html">Voir l’offre coachs</a>
       </div>
-      <p class="reassure">7 jours d’essai gratuit, sans carte bancaire.</p>
+      <p class="reassure">{C_ESSAI}</p>
     </div>
     {sim_block('sim-home')}
   </div>
@@ -566,10 +572,10 @@ coachs = f'''
       <h1>Pensée par un coach, pour les coachs.</h1>
       <p class="lead">Suis l’alimentation de tes clients sans y passer tes soirées, échange avec eux et envoie-leur des séances avec des exercices dessinés. Ton forfait baisse de 5 € par client abonné, jusqu’à 0 €.</p>
       <div class="actions" data-cta-watch>
-        <a class="btn btn-miel" href="{APP}">Essayer 7 jours gratuitement</a>
+        <a class="btn btn-miel" href="{APP}">{C_BTN}</a>
         <a class="btn btn-ligne" href="#formules">Voir les formules</a>
       </div>
-      <p class="reassure">Sans carte bancaire. Réservé aux professionnels (un SIREN est demandé).</p>
+      <p class="reassure">{C_ESSAI} Réservé aux professionnels (un SIREN est demandé).</p>
     </div>
     {sim_block('sim-coach', '<p style="margin:0 0 14px;font-weight:800;font-size:1.2rem">Combien tu paies, selon tes clients</p>', 'h2')}
   </div>
@@ -703,11 +709,11 @@ coachs = f'''
     <div class="sec-head"><h2 id="t-demarrer">Démarrer, pas à pas</h2></div>
     <ol class="steps">
       <li><h3>Crée ton compte et choisis « Coach »</h3><p>Indique ton nom de coach et ton SIREN : l’espace coach est réservé aux professionnels.</p></li>
-      <li><h3>Seb valide ta demande</h3><p>Tu reçois un e-mail, et ton essai gratuit de 7 jours commence : tout est ouvert, sans carte bancaire.</p></li>
+      <li><h3>Seb valide ta demande</h3><p>Tu reçois un e-mail, et {C_STEP}.</p></li>
       <li><h3>Invite tes clients</h3><p>Donne-leur ton code ou ton lien : ils activent « Suivi par mon coach » dans leurs Réglages. Ta réduction se calcule toute seule.</p></li>
     </ol>
     <div class="actions" style="margin-top:40px" data-cta-watch>
-      <a class="btn btn-miel" href="{APP}">Essayer 7 jours gratuitement</a>
+      <a class="btn btn-miel" href="{APP}">{C_BTN}</a>
     </div>
   </div>
 </section>
@@ -972,8 +978,8 @@ def build():
          'Une photo de ton repas, et Coach Assiette estime calories, protéines et sucres, puis ton coach t’explique quoi faire. ' + TXT['meta'],
          home, 'home', sticky=TXT['sticky'])
     page('coachs.html', 'Coach Assiette pour les coachs : plus tu fidélises, moins tu paies',
-         'L’app nutrition pensée par un coach pour les coachs : suivi des repas de tes clients, séances dessinées, IA. −5 € par client abonné, gratuit dès 10 clients. 7 jours d’essai.',
-         coachs, 'coachs', sticky='Essayer 7 jours gratuitement')
+         'L’app nutrition pensée par un coach pour les coachs : suivi des repas de tes clients, séances dessinées, IA. −5 € par client abonné, gratuit dès 10 clients. ' + C_META,
+         coachs, 'coachs', sticky=C_BTN)
     page('assistance.html', 'Aide et contact, Coach Assiette',
          'Contacter Coach Assiette, installer l’app, gérer ton compte et ton abonnement.', assistance, 'aide')
     page('suppression-compte.html', 'Supprimer ton compte Coach Assiette',

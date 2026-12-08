@@ -375,11 +375,11 @@ home = f'''
         <h3>À l’année, tout compris</h3>
         <p class="price">99,99 € <small>par an</small></p>
         <p class="per">Soit 8,33 € par mois pour Nutrition + Sport</p>
-        <p class="rules">Ce prix est déjà réduit : pas de parrainage ni d’autre réduction pendant l’année. Renouvellement automatique, avec un e-mail de rappel 1 à 3 mois avant. Remboursement possible seulement dans les 48 heures qui suivent le paiement.</p>
+        <p class="rules">Ce prix est déjà réduit : pas de parrainage ni d’autre réduction pendant l’année. Renouvellement automatique, avec un e-mail de rappel 1 à 3 mois avant. Tu as 14 jours après ta souscription pour changer d’avis : remboursé(e) moins les jours déjà utilisés.</p>
         <a class="btn btn-blanc" href="{APP}">{TXT['plan_btn']}</a>
       </article>
     </div>
-    <p class="plans-note">Paiement sécurisé par Stripe, par carte ou prélèvement SEPA. Tu résilies quand tu veux dans les Réglages : ton abonnement reste actif jusqu’à la fin de la période payée. Prix TTC, TVA non applicable (article 293 B du CGI).</p>
+    <p class="plans-note">Paiement sécurisé par Stripe, par carte ou prélèvement SEPA. Tu résilies quand tu veux dans les Réglages : ton abonnement reste actif jusqu’à la fin de la période payée. Tu as 14 jours après ta souscription pour changer d’avis : remboursement complet au mois (à l’année, moins les jours déjà utilisés) ; ensuite, une période commencée n’est pas remboursée. Prix TTC, TVA non applicable (article 293 B du CGI).</p>
     <div class="avantages">
       <article class="avt avt-parrain">
         <h3><span aria-hidden="true">🎁</span> Parrainage</h3>
@@ -543,7 +543,7 @@ home = f'''
       <details><summary>Faut-il avoir un coach ?</summary><div class="ans"><p>Non. L’app est pensée pour avancer seul, à ton rythme. Si tu as un coach, tu relies ton compte avec son code, et tu choisis ce qu’il voit.</p></div></details>
       <details><summary>Que deviennent les photos de mes repas ?</summary><div class="ans"><p>Elles sont envoyées à un service d’intelligence artificielle uniquement pour être analysées, puis l’app ne les conserve pas. Tes données sont hébergées en Europe et ne sont jamais revendues. Tout est détaillé dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></div></details>
       {TXT['faq']}
-      <details><summary>Comment résilier ?</summary><div class="ans"><p>Dans l’app, en un appui : Réglages, puis « Gérer mon abonnement ». Ton abonnement reste actif jusqu’à la fin de la période déjà payée.</p></div></details>
+      <details><summary>Comment résilier ?</summary><div class="ans"><p>Dans l’app, en un appui : Réglages, puis « Gérer mon abonnement ». Ton abonnement reste actif jusqu’à la fin de la période déjà payée, et tu peux le reprendre gratuitement d’ici là. Une période commencée n’est pas remboursée, sauf dans les 14 jours qui suivent ta souscription : Réglages › Mon abonnement › « Demander un remboursement ».</p></div></details>
       <details><summary>Ça marche sur iPhone et sur Android ?</summary><div class="ans"><p>Oui. Aujourd’hui, l’app s’ouvre dans ton navigateur et s’installe sur ton écran d’accueil, comme une vraie application. Les versions App Store et Google Play arrivent bientôt.</p></div></details>
       <details><summary>Mon coach voit-il tout ?</summary><div class="ans"><p>Non. Il ne voit que ce que tu acceptes de partager, et tu peux retirer ton accord à tout moment. Tes informations les plus privées ne lui sont jamais montrées.</p></div></details>
       <details><summary>À partir de quel âge ?</summary><div class="ans"><p>Coach Assiette est réservée aux personnes de 18 ans et plus.</p></div></details>
@@ -774,7 +774,7 @@ assistance = f'''
   <h2>Ton abonnement</h2>
   <div class="faq">
     <details><summary>Combien ça coûte ?</summary><div class="ans"><p>{TXT['prix_aide']} Le détail est sur la <a href="./#tarifs">page des tarifs</a>.</p></div></details>
-    <details><summary>Comment résilier ?</summary><div class="ans"><p>Réglages, puis « Gérer mon abonnement (paiement, résiliation) ». Ton abonnement reste actif jusqu’à la fin de la période déjà payée.</p></div></details>
+    <details><summary>Comment résilier ?</summary><div class="ans"><p>Réglages, puis « Gérer mon abonnement (paiement, résiliation) ». Ton abonnement reste actif jusqu’à la fin de la période déjà payée, et tu peux le reprendre gratuitement d’ici là. Une période commencée n’est pas remboursée, sauf dans les 14 jours qui suivent ta souscription : Réglages › Mon abonnement › « Demander un remboursement ».</p></div></details>
     <details><summary>Mon paiement a été refusé</summary><div class="ans"><p>L’analyse des photos et les conseils sont mis en pause, mais tes données restent accessibles. Mets à jour ta carte dans « Gérer mon abonnement ».</p></div></details>
     <details><summary>Puis-je être remboursé ?</summary><div class="ans"><p>Au mois : l’abonnement s’arrête à la fin du mois payé, sans remboursement du mois en cours. À l’année : remboursement possible seulement dans les 48 heures qui suivent le paiement.</p></div></details>
   </div>

@@ -433,7 +433,7 @@ home = f'''
   </div>
 </section>
 
-{video_block('coach-assiette-sportifs', 't-video', 'Coach Assiette en vidéo', 'Le tour de l’app en une minute : tes repas, ton sport, un vrai coach en option, et l’offre d’essai.', 'band band-blanc')}
+{video_block('coach-assiette-sportifs', 't-video', 'Coach Assiette en vidéo', 'Le tour de l’app en une minute et demie : tes repas, ton sport (même blessé), un vrai coach en option, l’accès malvoyant, et l’essai gratuit.', 'band band-blanc')}
 
 <section class="band" aria-labelledby="t-captures">
   <div class="wrap">

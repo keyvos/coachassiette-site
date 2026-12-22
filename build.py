@@ -336,19 +336,32 @@ home = f'''
   </div>
 </section>
 
-<section class="band band-watch" id="apple-watch" aria-labelledby="t-watch">
-  <div class="wrap watch-grid">
-    <div class="watch-ic" aria-hidden="true">⌚</div>
+<section class="band band-watch" id="montres" aria-labelledby="t-watch">
+  <div class="wrap watch-grid" id="apple-watch">
     <div>
-      <h2 id="t-watch">Compatible Apple Watch</h2>
-      <p class="lead">Avec l’app iPhone, tes pas, ta vitesse de marche et tes séances du jour arrivent tout seuls depuis ta montre. Rien à recopier.</p>
+      <div class="watch-ic" aria-hidden="true">⌚</div>
+      <h2 id="t-watch">Connecter ma montre</h2>
+      <p class="lead">Tes pas et tes séances du jour arrivent tout seuls dans l’app. Rien à recopier.</p>
+      <p class="watch-note"><b>Avec l’app iPhone ou Android, en cours d’essai, bientôt sur l’App Store et Google Play.</b> En attendant, Coach Assiette marche déjà dans ton navigateur, sans la montre.</p>
       <ul class="watch-list">
-        <li>Tu donnes ton accord une seule fois, dans Apple Santé.</li>
-        <li>Coach Assiette lit seulement : l’app n’écrit rien dans Apple Santé.</li>
+        <li>Ta montre envoie ses données à l’app de sa marque, qui les partage avec Apple Santé (iPhone) ou Health Connect (Android). Coach Assiette les lit là.</li>
+        <li>Tu donnes ton accord une seule fois. L’app lit seulement, elle n’écrit rien.</li>
         <li>Tes données ne sont ni revendues, ni utilisées pour la publicité.</li>
       </ul>
-      <p class="watch-note"><b>L’app iPhone est en cours d’essai, bientôt sur l’App Store.</b> En attendant, Coach Assiette marche déjà dans ton navigateur, sans la montre.</p>
-      <p class="tiny">Apple Watch est une marque d’Apple Inc.</p>
+    </div>
+    <div>
+      <table class="watch-tb"><caption>Ta montre, ton téléphone</caption><thead><tr><th scope="col">Montre</th><th scope="col">iPhone</th><th scope="col">Android</th></tr></thead><tbody>
+        <tr><th scope="row">Apple Watch</th><td><b>✅ Oui</b></td><td>Non</td></tr>
+        <tr><th scope="row">Garmin</th><td><b>✅ Oui</b></td><td><b>✅ Oui</b></td></tr>
+        <tr><th scope="row">Polar</th><td><b>✅ Oui</b></td><td><b>✅ Oui</b></td></tr>
+        <tr><th scope="row">Fitbit, Pixel Watch</th><td><b>✅ Oui</b></td><td><b>✅ Oui</b></td></tr>
+        <tr><th scope="row">Samsung Galaxy Watch</th><td>Non</td><td><b>✅ Oui</b></td></tr>
+        <tr><th scope="row">Withings</th><td><b>✅ Oui</b></td><td><b>✅ Oui</b></td></tr>
+        <tr><th scope="row">Amazfit</th><td><b>✅ Oui</b></td><td><b>✅ Oui</b></td></tr>
+        <tr><th scope="row">Xiaomi</th><td><b>✅ Oui</b></td><td><b>✅ Oui</b></td></tr>
+        <tr><th scope="row">Huawei</th><td><b>✅ Oui</b></td><td>Non</td></tr>
+      </tbody></table>
+      <p class="tiny">Apple Watch : déjà essayée. Autres marques : prévues, pas encore essayées. Les noms de montres sont des marques de leurs propriétaires.</p>
     </div>
   </div>
 </section>

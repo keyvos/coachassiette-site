@@ -336,6 +336,23 @@ home = f'''
   </div>
 </section>
 
+<section class="band band-watch" id="apple-watch" aria-labelledby="t-watch">
+  <div class="wrap watch-grid">
+    <div class="watch-ic" aria-hidden="true">⌚</div>
+    <div>
+      <h2 id="t-watch">Compatible Apple Watch</h2>
+      <p class="lead">Avec l’app iPhone, tes pas, ta vitesse de marche et tes séances du jour arrivent tout seuls depuis ta montre. Rien à recopier.</p>
+      <ul class="watch-list">
+        <li>Tu donnes ton accord une seule fois, dans Apple Santé.</li>
+        <li>Coach Assiette lit seulement : l’app n’écrit rien dans Apple Santé.</li>
+        <li>Tes données ne sont ni revendues, ni utilisées pour la publicité.</li>
+      </ul>
+      <p class="watch-note"><b>L’app iPhone est en cours d’essai, bientôt sur l’App Store.</b> En attendant, Coach Assiette marche déjà dans ton navigateur, sans la montre.</p>
+      <p class="tiny">Apple Watch est une marque d’Apple Inc.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band band-tarifs" id="tarifs" aria-labelledby="t-tarifs">
   <div class="wrap">
     <div class="sec-head">

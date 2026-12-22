@@ -363,3 +363,13 @@ h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;font-weight:850}
 .avt-medaille{background:var(--miel-clair);border-color:#F0D4A0;color:#5A3D08}
 .avt-coach{background:var(--ciel);border-color:#BCD6F0;color:var(--ciel-ink)}
 .avt-note{font-size:.95rem;opacity:.95}.avt a{color:inherit;font-weight:800}
+
+/* Apple Watch (n° 262, 22/12/2026) */
+.band-watch{background:#E3ECFB;padding:52px 0}
+.watch-grid{display:grid;gap:18px}
+@media (min-width:860px){.watch-grid{grid-template-columns:auto 1fr;gap:44px;align-items:center}}
+.watch-ic{width:104px;height:104px;border-radius:28px;background:#fff;display:grid;place-items:center;font-size:58px;line-height:1}
+.band-watch .lead{margin:14px 0 16px;max-width:44rem}
+.watch-list{margin:0 0 16px;padding-left:1.2em}
+.watch-list li{margin:6px 0}
+.watch-note{margin:0 0 8px;max-width:44rem}

@@ -367,9 +367,16 @@ h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;font-weight:850}
 /* Apple Watch (n° 262, 22/12/2026) */
 .band-watch{background:#E3ECFB;padding:52px 0}
 .watch-grid{display:grid;gap:18px}
-@media (min-width:860px){.watch-grid{grid-template-columns:auto 1fr;gap:44px;align-items:center}}
+@media (min-width:860px){.watch-grid{grid-template-columns:1fr 1fr;gap:52px;align-items:center}}
 .watch-ic{width:104px;height:104px;border-radius:28px;background:#fff;display:grid;place-items:center;font-size:58px;line-height:1}
 .band-watch .lead{margin:14px 0 16px;max-width:44rem}
 .watch-list{margin:0 0 16px;padding-left:1.2em}
 .watch-list li{margin:6px 0}
 .watch-note{margin:0 0 8px;max-width:44rem}
+.watch-ic{margin-bottom:18px}
+.watch-tb{width:100%;border-collapse:collapse;background:#fff;border-radius:22px;overflow:hidden}
+.watch-tb caption{text-align:left;font-weight:900;font-size:1.25rem;padding:0 0 12px 4px}
+.watch-tb th,.watch-tb td{padding:12px 10px;text-align:center;border-top:1px solid #D3DFF3}
+.watch-tb th:first-child{text-align:left;padding-left:18px}
+.watch-tb+.tiny{margin-top:14px}
+.watch-tb thead th{border-top:0;background:#1B3358;color:#fff}

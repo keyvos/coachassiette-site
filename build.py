@@ -18,7 +18,7 @@ CONFIG = {
     'PHONE': '06 20 15 36 65',   # donné par Seb le 1/12/2026 (mentions légales)
     'OWNER': 'Sébastien Bassous',
     'SIREN': '794 779 595',
-    'ADDRESS': '97 rue Oberkampf, 75011 Paris, France',
+    'ADDRESS': '173 rue de Courcelles, 75017 Paris, France',
     # Phase de test (n° 195, 3/12/2026) : l'app est gratuite, le site le dit.
     # Mettre False au lancement pour revenir aux textes « 48 h d'essai », puis python3 build.py.
     'PHASE_TEST': True,
